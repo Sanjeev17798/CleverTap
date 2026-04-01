@@ -1,0 +1,59 @@
+ 2c. Reducing Alert Noise (Implementation)
+Problem
+60% of alerts auto-resolve within 5 minutes
+Causes alert fatigue, reduces trust in alerts
+
+Approach:
+
+1. Audit Alerts
+Collect alerts from monitoring tools (e.g., Prometheus, CloudWatch)
+Identify:
+Auto-resolving alerts
+Duplicate alerts
+Non-actionable alerts
+
+2. Classify Alerts
+Type	Action
+Noise (auto-resolving)	Remove
+Infra alerts	Aggregate
+Symptom alerts	Convert to SLO
+Critical alerts	Keep
+
+
+3. Implement SLO-Based Alerting
+
+Instead of:
+CPU > 80%
+Memory > 90%
+
+Use:
+Error rate
+Latency
+Availability
+SLO Example
+99.9% success rate
+Error Budget
+Allowed failure: 0.1%
+Burn Rate Alerts
+Fast Burn (Critical)
+Window: 5–10 minutes
+Detects sudden failures
+Slow Burn (Warning)
+Window: 1–6 hours
+Detects gradual issues
+
+4. Alert Optimization
+Remove noisy alerts
+Group alerts (avoid per-pod alerts)
+Add alert suppression during deployments
+Tune thresholds based on real usage
+
+5. Measure Success
+
+Track:
+
+Alert-to-incident ratio
+% auto-resolving alerts
+MTTA (time to acknowledge)
+MTTR (time to resolve)
+Alert volume per engineer

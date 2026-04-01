@@ -1,0 +1,46 @@
+Problem
+
+Developers need:
+
+Self-service environments
+Faster experimentation
+No dependency on DevOps team
+-----------
+Solution: Internal Developer Platform (IDP)
+
+Core Components
+1. Self-Service Portal
+UI or CLI (e.g., Backstage, custom UI)
+Developers request environments:
+Databases
+Queues
+Caches
+2. Infrastructure as Code
+Terraform / Crossplane / Pulumi
+Templates for:
+RDS / DynamoDB
+SQS / Kafka
+Redis
+3. GitOps Workflow
+Every request creates a PR
+Approved changes auto-deploy
+4. Kubernetes Namespaces per Environment
+Each feature gets:
+Dedicated namespace
+Isolated resources
+
+Security & Governance
+Guardrails:
+IAM roles with least privilege
+Network isolation (VPC, security groups)
+Policy enforcement (OPA / Gatekeeper)
+
+Cost Control
+Strategies:
+Auto-termination of idle environments
+TTL-based resources (e.g., 24–48 hours)
+Resource quotas per namespace
+
+Cleanup Automation:
+Scheduled jobs delete unused environments
+TTL labels on resources

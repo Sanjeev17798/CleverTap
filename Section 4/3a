@@ -1,0 +1,151 @@
+Objective
+
+Reduce AWS cost (~$420K/month) by 25–30% without impacting SLA.
+
+Phase 1: Quick Wins (Week 1–2)
+1. Delete Idle / Underutilized Resources
+Remove:
+Idle EC2 instances
+Unused EBS volumes & snapshots
+Unattached Elastic IPs
+
+Estimated Savings: 5–10% (~$20K–$40K/month)
+Effort: Low
+Risk: Low
+
+2. Right-size EC2 Nodes (EKS Worker Nodes)
+Use:
+AWS Compute Optimizer
+CloudWatch metrics
+
+Actions:
+
+Reduce over-provisioned instances
+Use smaller instance types where possible
+
+Estimated Savings: 10–15% (~$40K–$60K/month)
+Effort: Medium
+Risk: Medium (monitor for performance)
+
+3. Enable S3 Lifecycle Policies
+Move:
+Old objects → Glacier / IA storage
+
+Estimated Savings: 3–5%
+Effort: Low
+Risk: Low
+
+4. Clean Up ECR Images
+Delete:
+Untagged images
+Old images
+
+Estimated Savings: Small but important
+Effort: Low
+Risk: Low
+
+5. Stop Non-Prod Resources Off-Hours
+Shut down:
+Dev / QA environments at night
+
+Estimated Savings: 5–10%
+Effort: Medium
+Risk: Low
+----------------------------
+Phase 2: Medium-Term (Month 1–2)
+1. EKS Optimization
+a. Use Autoscaling
+Cluster Autoscaler or Karpenter
+b. Node Group Optimization
+Use mixed instance types
+Spot instances for non-critical workloads
+
+Estimated Savings: 15–25%
+Effort: Medium
+Risk: Medium
+
+2. Commitment Strategy
+Savings Plans vs Reserved Instances
+
+Savings Plans
+Flexible
+Covers EC2, Fargate, Lambda
+Best for:
+Dynamic workloads
+EKS clusters with variable usage
+
+Reserved Instances
+Fixed capacity
+Best for:
+Stable workloads
+RDS, predictable EC2 usage
+
+
+Estimated Savings: 20–30%
+Effort: Medium
+Risk: Low
+
+3. RDS Optimization
+Use:
+Right-sized instance
+Storage autoscaling
+Reserved Instances
+
+Estimated Savings: 10–20%
+Effort: Low–Medium
+Risk: Low
+
+4. Data Transfer Optimization (Important)
+Problem:
+Heavy cross-region data transfer
+Solutions:
+Use:
+Same-region architecture where possible
+VPC peering / PrivateLink
+Data caching (ElastiCache)
+Compress data before transfer
+
+Estimated Savings: 10–15%
+Effort: Medium
+Risk: Medium
+
+Phase 3: Architectural Changes (Month 2–3)
+
+1. Multi-Region Optimization
+Avoid active-active if not needed
+Use:
+Active-passive DR instead
+
+Estimated Savings: 10–20%
+Effort: High
+Risk: Medium–High
+
+2. Move to Spot + On-Demand Hybrid (EKS)
+Use:
+Spot for stateless workloads
+On-demand for critical services
+
+Estimated Savings: 30–50% on compute
+Effort: Medium
+Risk: Medium
+
+3. Introduce Serverless Where Possible
+Use:
+Lambda for event-driven workloads
+Fargate for container workloads
+
+Estimated Savings: 10–20%
+Effort: High
+Risk: Low
+
+4. Optimize Data Architecture
+Reduce:
+Cross-region replication
+Unnecessary data movement
+Introduce:
+Local caching
+Event-driven architecture
+
+Estimated Savings: 10–25%
+Effort: High
+Risk: Medium

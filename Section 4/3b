@@ -1,0 +1,41 @@
+Objective
+Institutionalize cost visibility, accountability, and control across teams.
+
+Enforce tagging using:
+AWS Config Rules
+Terraform policies
+OPA (Open Policy Agent)
+
+2. Showback / Chargeback Model
+Show teams their cloud usage:
+Cost dashboards
+Usage reports
+
+Chargeback Model:
+
+Charge teams based on usage
+Promotes ownership and accountability
+
+Tools:
+AWS Cost Explorer
+AWS Cost & Usage Report (CUR)
+Custom dashboards (Grafana)
+
+3. Cost Alerting Strategy
+4. Governance & Control
+   a) Prevent Drift
+   Use:
+     Terraform / CDK
+     Drift detection tool
+    b) CI/CD Improvements
+6. continuous Optimization Process
+  6a)Monthly Activities:
+    Cost review with teams
+    Identify:
+     Waste
+     Idle resources
+     Underutilized infra
+6b)KPIs:
+  Cost per service
+  Cost per request
+  Cost per team

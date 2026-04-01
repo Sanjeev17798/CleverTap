@@ -1,0 +1,36 @@
+1. Metrics → Prometheus + Grafana (or Amazon Managed Service for Prometheus)
+
+Why:
+- Kubernetes-native monitoring
+- Pull-based model (scalable)
+- Strong query language (PromQL)
+- Works well for microservices and EKS
+
+---
+
+2. Logs → Fluent Bit + ELK / CloudWatch
+
+Why:
+- Centralized logging
+- Structured logs (JSON)
+- Powerful search and filtering
+- Supports debugging and audits
+
+---
+
+3. Traces →  Jaeger 
+
+Why:
+- Distributed tracing across microservices
+- Helps identify latency bottlenecks
+- End-to-end request visibility
+
+---
+
+4. Events → Apache Kafka
+
+Why:
+- High throughput event streaming
+- Durable and fault-tolerant
+- Decouples services
+- Handles large-scale event ingestion (billions/day)

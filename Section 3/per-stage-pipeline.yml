@@ -1,0 +1,57 @@
+name: PR Pipeline
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Node (example)
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Lint
+        run: npm run lint
+
+      - name: Run Unit Tests
+        run: npm test
+
+      # Build Docker Image
+      - name: Build Docker Image
+        run: |
+          docker build -t <account-id>.dkr.ecr.<region>.amazonaws.com/app:${{ github.sha }} .
+
+      # Security Scan (Trivy)
+      - name: Run Trivy Scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: '<account-id>.dkr.ecr.<region>.amazonaws.com/app:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'
+
+      # Authenticate to AWS
+      - name: Configure AWS
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          role-to-assume: arn:aws:iam::<account-id>:role/github-actions-role
+          aws-region: <region>
+
+      # Login to ECR
+      - name: Login to ECR
+        run: |
+          aws ecr get-login-password | docker login --username AWS --password-stdin <account-id>.dkr.ecr.<region>.amazonaws.com
+
+      # Push Image
+      - name: Push Image
+        run: |
+          docker push <account-id>.dkr.ecr.<region>.amazonaws.com/app:${{ github.sha }}

@@ -1,0 +1,57 @@
+PROBLEM:
+High cardinality causes exponential growth in metrics and storage:
+- Too many unique label combinations
+- Example: user_id, request_id, session_id
+
+This can break Prometheus at scale (30B events/day)
+
+---
+
+SOLUTION:
+
+1. Avoid High Cardinality Labels:
+   - Do NOT use:
+     - user_id
+     - request_id
+   - Use only:
+     - service
+     - endpoint
+     - status_code
+
+---
+
+2. Aggregation Before Storage:
+   - Pre-aggregate metrics using recording rules
+   - Reduce raw data volume
+
+---
+
+3. Sampling:
+   - Trace sampling (e.g., 10% of requests)
+   - Log sampling for high volume systems
+
+---
+
+4. Downsampling:
+   - Store high-resolution data short-term
+   - Store low-resolution data long-term
+
+---
+
+5. Use Scalable Systems:
+   - Thanos (for horizontal scaling of Prometheus)
+   - OpenTelemetry (standardized collection)
+
+---
+
+6. Label Governance:
+   - Enforce strict rules on metric labels
+   - Audit metrics regularly
+
+---
+
+RESULT:
+- Controlled storage
+- Improved query performance
+- Reduced cost
+- Stable observability at scale

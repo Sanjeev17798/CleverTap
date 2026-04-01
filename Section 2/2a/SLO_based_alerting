@@ -1,0 +1,56 @@
+TRADITIONAL ALERTING (BAD):
+- CPU > 80%
+- Memory > 90%
+PROBLEM:
+- Too many alerts
+- No user impact consideration
+- High noise
+
+---
+
+SLO-BASED ALERTING (GOOD):
+
+STEP 1: Define SLO
+Example:
+- 99.9% request success rate
+
+---
+
+STEP 2: Define Error Budget
+Allowed error:
+- 0.1% failures
+
+---
+
+STEP 3: Calculate Burn Rate
+
+Burn Rate = (Actual Error Rate) / (Allowed Error Rate)
+
+---
+
+STEP 4: Create Alerts
+
+1. Fast Burn Alert (Critical)
+- Window: 5–10 minutes
+- Detects sudden failures
+
+2. Slow Burn Alert
+- Window: 1–6 hours
+- Detects gradual degradation
+
+---
+
+WHY THIS WORKS:
+
+✔ Alerts only fire when users are impacted  
+✔ Eliminates noisy infra alerts  
+✔ Focuses on business-critical metrics  
+✔ Reduces alert fatigue  
+✔ Improves MTTR  
+
+---
+
+RESULT:
+- Cleaner alerts
+- Better on-call experience
+- More reliable system monitoring

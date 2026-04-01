@@ -1,0 +1,12 @@
+Observability Architecture:
+
+We design a unified observability platform for Kubernetes (EKS) using 4 pillars:
+
+1. Metrics → Prometheus + Grafana
+2. Logs → Fluent Bit + CloudWatch / ELK
+3. Traces → Jaeger
+4. Events → Kafka
+
+All components follow this flow:
+
+Application → Collection → Aggregation → Storage → Visualization → Alerting

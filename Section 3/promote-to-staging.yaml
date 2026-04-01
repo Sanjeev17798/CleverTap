@@ -1,0 +1,43 @@
+name: Staging Deployment
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      # Configure AWS
+      - name: Configure AWS
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          role-to-assume: arn:aws:iam::<account-id>:role/github-actions-role
+          aws-region: <region>
+
+      # Setup kubectl & helm
+      - name: Setup Kubectl & Helm
+        run: |
+          aws eks update-kubeconfig --name <cluster-name>
+          curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+
+      # Deploy via Helm
+      - name: Deploy to Staging
+        run: |
+          helm upgrade --install app ./helm-chart \
+            --namespace staging \
+            --set image.tag=${{ github.sha }}
+
+      # Smoke Tests
+      - name: Run Smoke Tests
+        run: |
+          curl -f http://staging-service/health || exit 1
+
+      # Manual Approval Gate
+      - name: Manual Approval
+        uses: hmarr/auto-approve-action@v3
+        if: github.ref == 'refs/heads/main'

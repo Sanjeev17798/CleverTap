@@ -1,0 +1,33 @@
+
+1. Collection Layer:
+   - Metrics: Prometheus exporters
+   - Logs: Fluent Bit
+   - Traces: Jaeger Collector
+   - Events: Kafka producers
+
+
+
+2. Aggregation Layer:
+   - Prometheus server / Thanos (metrics aggregation)
+   - Log processors (Logstash / Fluentd)
+   - Trace collectors (Jaeger)
+
+
+
+3. Storage Layer:
+   - Metrics → TSDB (Prometheus / Thanos)
+   - Logs → S3 / Elasticsearch
+   - Traces → S3 / Jaeger backend
+   - Events → Kafka topics
+
+
+
+4. Visualization:
+   - Grafana dashboards
+   - Kibana (logs)
+
+
+
+5. Alerting:
+   - Prometheus Alertmanager
+   - PagerDuty / SNS / Slack alerts
