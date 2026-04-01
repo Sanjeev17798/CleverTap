@@ -1,0 +1,99 @@
+
+Initial Triage 
+
+Step 1: Check Pod Status
+kubectl get pods -n <namespace>
+kubectl describe pod <pod-name>
+
+check 
+
+CrashLoopBackOff
+Restart count
+OOMKilled
+Exit codes
+
+Step 2: Check Pod Logs
+kubectl logs <pod-name> --previous
+
+Check:
+
+Stack traces
+Exceptions
+Config errors
+Dependency failures
+
+Step 3: Check Events
+kubectl get events --sort-by=.metadata.creationTimestamp
+
+Check:
+
+Scheduling issues
+Image pull errors
+Resource limits
+Step 4: Check Resource Usage
+kubectl top pod
+
+Look for:
+
+CPU spikes
+Memory exhaustion (OOMKilled)
+
+Step 5: Check Dependencies
+Kafka connectivity
+External APIs
+ConfigMaps / Secrets
+
+
+Exceptions in logs
+New deployment caused issue
+
+Action: 
+ROLLBACK
+
+kubectl rollout undo deployment <deployment-name>
+B. Resource Issue
+
+Signs:
+
+OOMKilled
+CPU throttling
+
+Action: 
+SCALE OUT / RESOURCES
+
+kubectl scale deployment <deployment-name> --replicas=5
+
+OR increase limits:
+
+resources:
+  requests:
+    memory: "512Mi"
+    cpu: "500m"
+  limits:
+    memory: "1Gi"
+    cpu: "1"
+
+C. Minor Bug / Config Issue
+
+Signs:
+
+Small bug
+Config mismatch
+
+Action: HOTFIX
+
+Patch and redeploy immediately
+  D. External Dependency Issue
+
+Signs:
+
+Kafka down
+External API failure
+
+Action:
+
+Retry mechanism
+Circuit breaker
+Failover
+
+
